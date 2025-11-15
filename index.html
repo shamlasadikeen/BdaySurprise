@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bucket!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #8a2d5e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            padding: 20px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 900px;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            margin: 20px auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(214, 69, 129, 0.3);
+            margin: 20px 0;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 1s ease;
+            border: 5px dashed #ff6b93;
+            overflow: hidden;
+        }
+
+        .card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(45deg, #ff6b93, #ff8e53, #ff6b93);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradient 3s ease infinite;
+            font-weight: 900;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nickname {
+            font-size: 2.5rem;
+            color: #ff4081;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 64, 129, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin: 25px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.5s;
+        }
+
+        .card.visible .message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .friend-name {
+            font-weight: bold;
+            color: #e91e63;
+            text-shadow: 0 0 8px rgba(233, 30, 99, 0.3);
+        }
+
+        .balloons-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .balloon {
+            width: 70px;
+            height: 85px;
+            border-radius: 50%;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0;
+            transform: translateY(100px);
+            box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .balloon:nth-child(1) {
+            background: #ff4081;
+            animation-delay: 0.2s;
+        }
+
+        .balloon:nth-child(2) {
+            background: #9c27b0;
+            animation-delay: 0.4s;
+        }
+
+        .balloon:nth-child(3) {
+            background: #e91e63;
+            animation-delay: 0.6s;
+        }
+
+        .balloon:nth-child(4) {
+            background: #ff6b93;
+            animation-delay: 0.8s;
+        }
+
+        .balloon:nth-child(5) {
+            background: #d81b60;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(6) {
+            background: #ad1457;
+            animation-delay: 1.2s;
+        }
+
+        .balloon:nth-child(7) {
+            background: #ec407a;
+            animation-delay: 1.4s;
+        }
+
+        .balloon:nth-child(8) {
+            background: #f06292;
+            animation-delay: 1.6s;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(3deg); }
+            66% { transform: translateY(-10px) rotate(-3deg); }
+        }
+
+        .cake-container {
+            margin: 30px auto;
+            width: 250px;
+            height: 150px;
+            position: relative;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 1s ease 1s;
+        }
+
+        .card.visible .cake-container {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .cake {
+            position: absolute;
+            width: 200px;
+            height: 80px;
+            background: #ff9eb5;
+            border-radius: 10px 10px 0 0;
+            bottom: 0;
+            left: 25px;
+            box-shadow: 0 5px 0 #ff7a9e;
+        }
+
+        .cake:before {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 40px;
+            background: #ffcdd2;
+            border-radius: 10px 10px 0 0;
+            top: -40px;
+            left: 10px;
+            box-shadow: 0 5px 0 #ff9eb5;
+        }
+
+        .cake:after {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 30px;
+            background: #f8bbd0;
+            border-radius: 10px 10px 0 0;
+            top: -70px;
+            left: 20px;
+            box-shadow: 0 5px 0 #ffcdd2;
+        }
+
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 30px;
+            background: #ffeb3b;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px 5px 0 0;
+            z-index: 2;
+        }
+
+        .flame {
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background: #ff9800;
+            border-radius: 50% 50% 20% 20%;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 1s infinite alternate;
+            box-shadow: 0 0 10px #ff9800;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 1; }
+            100% { transform: translateX(-50%) scale(1.1) translateY(-2px); opacity: 0.9; }
+        }
+
+        .sprinkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .sprinkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e91e63;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b93, #ff8e53);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            margin: 25px 0 15px;
+            box-shadow: 0 8px 20px rgba(255, 107, 147, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 1.5s;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .card.visible .btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 107, 147, 0.6);
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #ff4081;
+            transform: rotate(45deg);
+            opacity: 0;
+        }
+
+        .heart:before, .heart:after {
+            content: '';
+            width: 25px;
+            height: 25px;
+            background: #ff4081;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart:before {
+            top: -12px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: -12px;
+        }
+
+        .personal-message {
+            margin: 30px 0 20px;
+            font-style: italic;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 2s;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b93;
+        }
+
+        .card.visible .personal-message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .distance-message {
+            margin: 20px 0 10px;
+            font-size: 1.1rem;
+            color: #8a2d5e;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 2.5s;
+            font-weight: bold;
+        }
+
+        .card.visible .distance-message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bucket-icon {
+            font-size: 2rem;
+            margin: 0 10px;
+            color: #ff6b93;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            z-index: 100;
+        }
+
+        .emoji {
+            font-size: 1.5rem;
+            margin: 0 5px;
+            animation: wobble 2s infinite;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .chaos-text {
+            display: inline-block;
+            animation: chaos 0.5s infinite;
+        }
+
+        @keyframes chaos {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(2px, 2px) rotate(1deg); }
+            50% { transform: translate(0, 0) rotate(0deg); }
+            75% { transform: translate(-2px, 2px) rotate(-1deg); }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nickname {
+                font-size: 2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .balloon {
+                width: 50px;
+                height: 65px;
+                font-size: 1rem;
+            }
+            
+            .cake-container {
+                transform: scale(0.8);
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Happy Birthday!</h1>
+            <div class="nickname">To BUCKET <i class="fas fa-bucket bucket-icon"></i></div>
+            
+            <div class="message">
+                <p>Wishing the most <span class="chaos-text">CHAOTICALLY FUN</span> birthday to my amazing best friend, <span class="friend-name">Hafila</span>! <span class="emoji">🎉</span></p>
+                <p>Your hilarious, crazy energy lights up every room (even virtual ones)! Thanks for all the laughter and unforgettable memories.</p>
+            </div>
+            
+            <div class="balloons-container">
+                <div class="balloon">B</div>
+                <div class="balloon">U</div>
+                <div class="balloon">C</div>
+                <div class="balloon">K</div>
+                <div class="balloon">E</div>
+                <div class="balloon">T</div>
+                <div class="balloon">!</div>
+                <div class="balloon">!</div>
+            </div>
+            
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="sprinkles">
+                        <div class="sprinkle"></div>
+                        <div class="sprinkle"></div>
+                        <div class="sprinkle"></div>
+                        <div class="sprinkle"></div>
+                        <div class="sprinkle"></div>
+                    </div>
+                </div>
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+            
+            <div class="personal-message">
+                <p>Even though we're miles apart, your crazy energy reaches me! Can't wait until we can cause chaos together in person again! <span class="emoji">😂</span></p>
+            </div>
+            
+            <div class="distance-message">
+                <p>No matter the distance, our friendship is as strong and hilarious as ever! <span class="emoji">❤️</span></p>
+            </div>
+            
+            <button class="btn" id="surpriseBtn">Release the Chaos! <i class="fas fa-gift"></i></button>
+        </div>
+    </div>
+    
+    <div class="hearts" id="heartsContainer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make card visible with animation
+            const card = document.querySelector('.card');
+            setTimeout(() => {
+                card.classList.add('visible');
+            }, 500);
+            
+            // Animate balloons
+            const balloons = document.querySelectorAll('.balloon');
+            balloons.forEach((balloon, index) => {
+                setTimeout(() => {
+                    balloon.style.opacity = '1';
+                    balloon.style.transform = 'translateY(0)';
+                }, 800 + (index * 150));
+            });
+            
+            // Add more sprinkles dynamically
+            const sprinklesContainer = document.querySelector('.sprinkles');
+            for (let i = 0; i < 15; i++) {
+                const sprinkle = document.createElement('div');
+                sprinkle.className = 'sprinkle';
+                sprinkle.style.background = `hsl(${Math.random() * 360}, 70%, 65%)`;
+                sprinkle.style.top = `${Math.random() * 70}px`;
+                sprinkle.style.left = `${Math.random() * 200}px`;
+                sprinkle.style.width = `${Math.random() * 6 + 4}px`;
+                sprinkle.style.height = sprinkle.style.width;
+                sprinklesContainer.appendChild(sprinkle);
+            }
+            
+            // Surprise button functionality
+            const surpriseBtn = document.getElementById('surpriseBtn');
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            surpriseBtn.addEventListener('click', function() {
+                // Create confetti effect
+                createConfetti();
+                
+                // Create floating hearts
+                createHearts();
+                
+                // Add chaotic text animation
+                document.querySelectorAll('.message p').forEach(p => {
+                    p.classList.add('chaos-text');
+                    setTimeout(() => {
+                        p.classList.remove('chaos-text');
+                    }, 2000);
+                });
+                
+                // Change button text
+                surpriseBtn.innerHTML = "Chaos Released! <i class='fas fa-laugh-squint'></i>";
+                
+                // Add pulse animation to button
+                surpriseBtn.style.animation = 'pulse 0.5s ease';
+                setTimeout(() => {
+                    surpriseBtn.style.animation = '';
+                }, 500);
+                
+                // Make balloons go crazy
+                balloons.forEach(balloon => {
+                    balloon.style.animation = 'float 1s ease-in-out infinite';
+                });
+            });
+            
+            function createConfetti() {
+                const colors = ['#ff4081', '#9c27b0', '#e91e63', '#ff6b93', '#d81b60', '#ec407a'];
+                
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animate confetti
+                    const animation = confetti.animate([
+                        { top: '-10px', opacity: 1, transform: `rotate(0deg) scale(1)` },
+                        { top: '100vh', opacity: 0, transform: `rotate(${Math.random() * 720}deg) scale(0.5)` }
+                    ], {
+                        duration: 2000 + Math.random() * 3000,
+                        easing: 'cubic-bezier(0.1, 0.2, 0.8, 0.9)'
+                    });
+                    
+                    // Remove confetti after animation completes
+                    animation.onfinish = () => {
+                        confetti.remove();
+                    };
+                }
+            }
+            
+            function createHearts() {
+                for (let i = 0; i < 30; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.opacity = '0.8';
+                    heart.style.scale = Math.random() * 0.7 + 0.5;
+                    heart.style.background = `hsl(${Math.random() * 360}, 70%, 65%)`;
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    // Animate heart
+                    const animation = heart.animate([
+                        { top: '100vh', opacity: 0.8 },
+                        { top: '-10px', opacity: 0 }
+                    ], {
+                        duration: 3000 + Math.random() * 2000,
+                        easing: 'ease-out'
+                    });
+                    
+                    // Remove heart after animation completes
+                    animation.onfinish = () => {
+                        heart.remove();
+                    };
+                }
+            }
+            
+            // Add some random chaotic movement to elements
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const randomElement = document.querySelector('.chaos-text');
+                    if (randomElement) {
+                        randomElement.style.animation = 'none';
+                        setTimeout(() => {
+                            randomElement.style.animation = 'chaos 0.5s infinite';
+                        }, 10);
+                    }
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
